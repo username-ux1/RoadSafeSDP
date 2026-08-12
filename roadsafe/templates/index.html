@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RoadSafe · US Accident Severity Dashboard</title>
+<meta name="description" content="Interactive dashboard exploring US traffic accidents and severity, 2016–2023." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">◈</span>
+    <div>
+      <h1>RoadSafe</h1>
+      <p>US Accidents &amp; Severity · 2016–2023</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="source-badge" class="badge">loading…</span>
+    <button id="theme-toggle" class="ghost-btn" type="button">☾ Theme</button>
+  </div>
+</header>
+
+<section class="filters">
+  <label>State
+    <select id="f-state"><option value="ALL">All states</option></select>
+  </label>
+  <label>Severity
+    <select id="f-severity"><option value="ALL">All levels</option></select>
+  </label>
+  <label>Year
+    <select id="f-year"><option value="ALL">All years</option></select>
+  </label>
+  <label>Light
+    <select id="f-daynight">
+      <option value="ALL">Day &amp; night</option>
+      <option value="Day">Day</option>
+      <option value="Night">Night</option>
+    </select>
+  </label>
+  <button id="reset" class="ghost-btn" type="button">Reset</button>
+  <span id="status" class="status"></span>
+</section>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <article class="card span-4">
+      <h2>Severity mix</h2>
+      <div class="chart-wrap"><canvas id="c-severity"></canvas></div>
+    </article>
+    <article class="card span-8">
+      <h2>Monthly incident trend</h2>
+      <div class="chart-wrap"><canvas id="c-monthly"></canvas></div>
+    </article>
+
+    <article class="card span-7">
+      <h2>Incidents by hour of day</h2>
+      <div class="chart-wrap"><canvas id="c-hourly"></canvas></div>
+    </article>
+    <article class="card span-5">
+      <h2>By weekday</h2>
+      <div class="chart-wrap"><canvas id="c-dow"></canvas></div>
+    </article>
+
+    <article class="card span-6">
+      <h2>Top states</h2>
+      <div class="chart-wrap"><canvas id="c-states"></canvas></div>
+    </article>
+    <article class="card span-6">
+      <h2>Weather conditions</h2>
+      <div class="chart-wrap"><canvas id="c-weather"></canvas></div>
+    </article>
+
+    <article class="card span-12">
+      <h2>Where incidents happen <small>sampled points, coloured by severity</small></h2>
+      <div id="map"></div>
+      <div class="legend">
+        <span><i style="background:#38bdf8"></i>1</span>
+        <span><i style="background:#22c55e"></i>2</span>
+        <span><i style="background:#f59e0b"></i>3</span>
+        <span><i style="background:#ef4444"></i>4</span>
+      </div>
+    </article>
+
+    <article class="card span-7">
+      <h2>Risk heatmap <small>weekday × hour</small></h2>
+      <div id="heatmap"></div>
+    </article>
+    <article class="card span-5">
+      <h2>State breakdown</h2>
+      <div class="table-wrap">
+        <table id="state-table">
+          <thead><tr><th>State</th><th>Incidents</th><th>Avg sev.</th><th>Severe %</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  Data: Sobhan Moosavi — <a href="https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents" target="_blank" rel="noreferrer">US Accidents (2016–2023)</a>. Built with Flask, Chart.js &amp; Leaflet.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
